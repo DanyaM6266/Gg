@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Небольшое путешествие</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --success: #2ecc71;
+            --error: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8em;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 15px auto 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .country-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .country-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .country-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .flag {
+            font-size: 2.5em;
+        }
+
+        .country-header h2 {
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .facts {
+            background-color: #eef5f9;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            margin-top: 15px;
+        }
+
+        .facts strong {
+            color: var(--primary);
+        }
+
+        .quiz-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 40px 30px;
+            margin-top: 50px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .quiz-section h2 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        .question-box {
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .question-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: var(--bg);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 1em;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #e1e8ed;
+        }
+
+        .option-btn.correct {
+            background-color: #d4edda;
+            border-color: var(--success);
+            color: #155724;
+        }
+
+        .option-btn.wrong {
+            background-color: #f8d7da;
+            border-color: var(--error);
+            color: #721c24;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌍 Небольшое путешествие</h1>
+    <p>Прочитайте заметки о четырёх удивительных странах, запомните детали и проверьте свою внимательность в конце!</p>
+</header>
+
+<div class="container">
+    <article class="country-card">
+        <div class="country-header">
+            <span class="flag">🇯🇵</span>
+            <h2>Япония — Страна восходящего солнца</h2>
+        </div>
+        <p>Япония сочетает в себе ультрасовременные мегаполисы и древние традиции. Весной миллионы туристов приезжают сюда, чтобы увидеть цветение сакуры — этот период называется <strong>ханами</strong>.</p>
+        <div class="facts">
+            <strong>Запомните:</strong> Столица Японии — Токио. В стране насчитывается более 6 800 островов, а самой высокой точкой является вулкан Фудзияма (3 776 метров).
+        </div>
+    </article>
+
+    <article class="country-card">
+        <div class="country-header">
+            <span class="flag">🇮🇸</span>
+            <h2>Исландия — Земля льда и пламени</h2>
+        </div>
+        <p>Островное государство на севере Европы, известное своими гейзерами, водопадами и вулканами. Почти вся электроэнергия в стране добывается из возобновляемых геотермальных источников.</p>
+        <div class="facts">
+            <strong>Запомните:</strong> Столица — Рейкьявик (самая северная столица мира). В Исландии совсем нет комаров, а у местных жителей вместо фамилий используются отчества.
+        </div>
+    </article>
+
+    <article class="country-card">
+        <div class="country-header">
+            <span class="flag">🇵🇪</span>
+            <h2>Перу — Наследие империи инков</h2>
+        </div>
+        <p>Страна в Южной Америке, на территории которой расположены Анды и часть тропических лесов Амазонки. Главная жемчужина Перу — затерянный в горах древний город <strong>Мачу-Пикчу</strong>.</p>
+        <div class="facts">
+            <strong>Запомните:</strong> Столица — Лима. Перу считается родиной картофеля — здесь выращивают более 3 000 его сортов!
+        </div>
+    </article>
+
+    <article class="country-card">
+        <div class="country-header">
+            <span class="flag">🇲🇦</span>
+            <h2>Марокко — Ворота в Африку</h2>
+        </div>
+        <p>Колоритная страна на северо-западе Африки, омываемая водами Атлантического океана и Средиземного моря. Знаменита своими восточными базарами, пустыней Сахара и традиционным мятным чаем.</p>
+        <div class="facts">
+            <strong>Запомните:</strong> Столица Марокко — Рабат (а не Касабланка, как многие думают). В городе Фес находится старейший в мире действующий университет Аль-Карауин.
+        </div>
+    </article>
+
+    <section class="quiz-section" id="quiz">
+        <h2>🧠 Мини-игра: Что вы запомнили?</h2>
+        <p id="quiz-intro">Ответьте на 5 вопросов по тексту выше, чтобы завершить путешествие.</p>
+        
+        <div id="quiz-container">
+            <div class="question-box">
+                <div class="question-title" id="question-text">Загрузка вопроса...</div>
+                <div class="options" id="options-container"></div>
+            </div>
+            <button class="btn-primary hidden" id="next-btn" onclick="nextQuestion()">Следующий вопрос</button>
+        </div>
+
+        <div id="result-container" class="hidden">
+            <h3 id="score-text"></h3>
+            <p id="feedback-text"></p>
+            <button class="btn-primary" onclick="restartQuiz()">Пройти ещё раз</button>
+        </div>
+    </section>
+</div>
+
+<footer>
+    Сделано для небольшого виртуального путешествия • Размещено на GitHub Pages
+</footer>
+<script>
+    const questions = [
+        {
+            question: "Как в Японии называется традиция любования цветущей сакурой?",
+            options: ["Оригами", "Ханами", "Икебана", "Кабуки"],
+            correct: 1
+        },
+        {
+            question: "Какой город является столицей Марокко?",
+            options: ["Касабланка", "Марракеш", "Рабат", "Фес"],
+            correct: 2
+        },
+        {
+            question: "Каких насекомых совершенно нет в Исландии?",
+            options: ["Пчёл", "Бабочек", "Комаров", "Муравьёв"],
+            correct: 2
+        },
+        {
+            question: "Родиной какого популярного овоща считается Перу?",
+            options: ["Томата", "Картофеля", "Огурца", "Моркови"],
+            correct: 1
+        },
+        {
+            question: "Какова высота японского вулкана Фудзияма?",
+            options: ["2 540 метров", "4 810 метров", "3 776 метров", "5 120 метров"],
+            correct: 2
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const nextBtn = document.getElementById("next-btn");
+    const quizContainer = document.getElementById("quiz-container");
+    const resultContainer = document.getElementById("result-container");
+    const scoreText = document.getElementById("score-text");
+    const feedbackText = document.getElementById("feedback-text");
+
+    function loadQuestion() {
+        nextBtn.classList.add("hidden");
+        const currentQuestion = questions[currentQuestionIndex];
+        questionText.textContent = `${currentQuestionIndex + 1}. ${currentQuestion.question}`;
+        optionsContainer.innerHTML = "";
+
+        currentQuestion.options.forEach((option, index) => {
+            const button = document.createElement("button");
+            button.textContent = option;
+            button.classList.add("option-btn");
+            button.onclick = () => selectAnswer(index, button);
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    function selectAnswer(selectedIndex, selectedButton) {
+        const currentQuestion = questions[currentQuestionIndex];
+        const allButtons = optionsContainer.querySelectorAll(".option-btn");
+
+        allButtons.forEach(btn => btn.disabled = true);
+
+        if (selectedIndex === currentQuestion.correct) {
+            selectedButton.classList.add("correct");
+            score++;
+        } else {
+            selectedButton.classList.add("wrong");
+            allButtons[currentQuestion.correct].classList.add("correct");
+        }
+
+        nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        quizContainer.classList.add("hidden");
+        document.getElementById("quiz-intro").classList.add("hidden");
+        resultContainer.classList.remove("hidden");
+
+        scoreText.textContent = `Ваш результат: ${score} из ${questions.length}`;
+
+        if (score === questions.length) {
+            feedbackText.textContent = "Идеально! Вы настоящий внимательный путешественник!";
+        } else if (score >= 3) {
+            feedbackText.textContent = "Отличный результат! Вы запомнили большую часть фактов.";
+        } else {
+            feedbackText.textContent = "Неплохо для начала, но можно перечитать заметки и попробовать снова!";
+        }
+    }
+
+    function restartQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        resultContainer.classList.add("hidden");
+        quizContainer.classList.remove("hidden");
+        document.getElementById("quiz-intro").classList.remove("hidden");
+        loadQuestion();
+    }
+
+    loadQuestion();
+</script>
+</body>
+</html>
